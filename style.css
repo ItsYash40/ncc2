@@ -1,0 +1,470 @@
+/* Rank Structure CSS */
+.rank-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    min-height: 100vh;
+    color: white;
+}
+
+.rank-header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: militaryFadeIn 1.2s ease-out;
+}
+
+.rank-header h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    color: #FFD700;
+}
+
+.rank-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    gap: 30px;
+    animation: militaryFadeIn 1.2s ease-out 0.3s both;
+}
+
+.toggle-btn {
+    padding: 15px 35px;
+    background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+    border: 2px solid #FFD700;
+    border-radius: 0;
+    color: #FFD700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.toggle-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.toggle-btn:hover::before {
+    left: 100%;
+}
+
+.toggle-btn.active {
+    background: linear-gradient(145deg, #FFD700, #FFA500);
+    color: #1a1a1a;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.toggle-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.rank-section {
+    display: none;
+    animation: militarySlideUp 0.8s ease-out;
+}
+
+.rank-section.active {
+    display: block;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.rank-hierarchy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    position: relative;
+}
+
+/* Connection Lines */
+.rank-hierarchy::before {
+    content: '';
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% - 140px);
+    background: linear-gradient(180deg, #FFD700, rgba(255, 215, 0, 0.3));
+    z-index: 0;
+    animation: drawLine 2s ease-out 0.5s both;
+}
+
+.rank-level {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Rank Level Animations */
+.rank-level.suo { animation: marchIn 1s ease-out 0.5s both; }
+.rank-level.juo { animation: marchIn 1s ease-out 0.8s both; }
+.rank-level.middle { animation: marchIn 1s ease-out 1.1s both; }
+.rank-level.cpl { animation: marchIn 1s ease-out 1.4s both; }
+.rank-level.lcpl { animation: marchIn 1s ease-out 1.7s both; }
+
+/* Horizontal connection lines for multi-person ranks */
+.rank-level:not(.suo):not(.single)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    z-index: -1;
+    animation: drawHorizontalLine 1s ease-out 2s both;
+}
+
+.officer-card {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border: 3px solid #FFD700;
+    width: 160px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+    padding: 15px;
+}
+
+.officer-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+}
+
+.officer-card:hover::before {
+    opacity: 1;
+}
+
+.officer-card:hover {
+    transform: translateY(-8px) scale(1.08);
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+    border-color: #FFA500;
+}
+
+.officer-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    border: 3px solid #fff;
+    transition: all 0.3s ease;
+}
+
+.officer-card:hover .officer-photo {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+}
+
+.officer-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+    line-height: 1.2;
+    text-transform: uppercase;
+    height: 2.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.officer-rank {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: auto;
+}
+
+/* Rank-specific colors */
+.rank-suo .officer-rank { 
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24); 
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.rank-juo .officer-rank { 
+    background: linear-gradient(45deg, #4834d4, #686de0); 
+    color: white;
+    box-shadow: 0 0 10px rgba(72, 52, 212, 0.5);
+}
+
+.rank-cqms .officer-rank { 
+    background: linear-gradient(45deg, #00d2d3, #01a3a4); 
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 210, 211, 0.5);
+}
+
+.rank-sgt .officer-rank { 
+    background: linear-gradient(45deg, #ff9ff3, #f368e0); 
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 159, 243, 0.5);
+}
+
+.rank-cpl .officer-rank { 
+    background: linear-gradient(45deg, #feca57, #ff9f43); 
+    color: white;
+    box-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+}
+
+.rank-lcpl .officer-rank { 
+    background: linear-gradient(45deg, #48dbfb, #0abde3); 
+    color: white;
+    box-shadow: 0 0 10px rgba(72, 219, 251, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .officer-card {
+        width: 140px;
+        height: 180px;
+    }
+    
+    .officer-photo {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+    }
+    
+    .officer-name {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .rank-header h1 { 
+        font-size: 2rem; 
+        letter-spacing: 1px;
+    }
+    
+    .section-title { 
+        font-size: 1.5rem; 
+    }
+    
+    .officer-card {
+        width: 120px;
+        height: 160px;
+    }
+    
+    .officer-photo {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+    }
+    
+    .toggle-btn {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .rank-level {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .rank-level {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .officer-card {
+        width: 100px;
+        height: 140px;
+        clip-path: none;
+        border-radius: 8px;
+    }
+    
+    .officer-card::before {
+        clip-path: none;
+    }
+    
+    .officer-name {
+        font-size: 0.7rem;
+    }
+    
+    .officer-rank {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+    
+    .section-toggle {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .rank-hierarchy::before {
+        display: none;
+    }
+    
+    .rank-level:not(.suo):not(.single)::after {
+        display: none;
+    }
+}
+
+/* Animations */
+@keyframes militaryFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes militarySlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes marchIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes drawLine {
+    from {
+        height: 0;
+    }
+    to {
+        height: calc(100% - 140px);
+    }
+}
+
+@keyframes drawHorizontalLine {
+    from {
+        width: 0;
+        left: 50%;
+        right: 50%;
+    }
+    to {
+        width: auto;
+        left: 10%;
+        right: 10%;
+    }
+}
+
+/* Click Animation */
+@keyframes salute {
+    0% { transform: translateY(-8px) scale(1.08); }
+    50% { transform: translateY(-12px) scale(1.12) rotateY(10deg); }
+    100% { transform: translateY(-8px) scale(1.08); }
+}
+
+/* Sparkle Animation */
+@keyframes sparkleAnimation {
+    0% {
+        opacity: 1;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+/* Low performance mode */
+.low-performance * {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+}
+
+/* Intersection observer animations */
+.animate-in {
+    animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
